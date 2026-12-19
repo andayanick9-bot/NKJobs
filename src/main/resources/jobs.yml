@@ -1,0 +1,36 @@
+# enabled: false = hindi na makakasali ang players sa job na iyon
+miner:
+  enabled: true
+  name: Miner
+  icon: DIAMOND_PICKAXE
+  description: Mag-mina ng ores para kumita ng pera at XP.
+farmer:
+  enabled: true
+  name: Farmer
+  icon: GOLDEN_HOE
+  description: Mag-ani ng mature crops.
+lumberjack:
+  enabled: true
+  name: Lumberjack
+  icon: IRON_AXE
+  description: Pumutol ng puno at kumita sa logs.
+fisherman:
+  enabled: true
+  name: Fisherman
+  icon: FISHING_ROD
+  description: Mangisda at humuli ng isda at treasure.
+hunter:
+  enabled: true
+  name: Hunter
+  icon: IRON_SWORD
+  description: Pumatay ng mobs para sa pera at XP.
+builder:
+  enabled: true
+  name: Builder
+  icon: BRICKS
+  description: Magtayo ng mga istruktura at kumita ng XP.
+explorer:
+  enabled: true
+  name: Explorer
+  icon: COMPASS
+  description: Tuklasin ang mga bagong biome.
