@@ -78,7 +78,21 @@ public class JobManager {
         d.setDirty(true);
         plugin.getEconomy().deposit(p, money);
     }
-
+    /** Para sa admin: dagdag o bawas na XP kahit hindi active ang job. Walang pera. */
+    public void addXp(Player p, JobType type, double xp) {
+        PlayerData d = plugin.getPlayerData().get(p.getUniqueId());
+        if (d == null) return;
+        JobData j = d.job(type);
+        j.xp += xp;
+        LevelCalculator calc = plugin.getLevelCalculator();
+        while (j.level < calc.maxLevel() && j.xp >= calc.xpToNext(j.level)) {
+            j.xp -= calc.xpToNext(j.level);
+            j.level++;
+            levelUp(p, type, j.level);
+        }
+        if (j.xp < 0) j.xp = 0;
+        d.setDirty(true);
+    }
     private void levelUp(Player p, JobType type, int newLevel) {
         String name = display(type);
         p.sendMessage(MM.deserialize("<gold>Level up! <yellow>" + name + "</yellow> ay Level <green>" + newLevel + "</green> na!"));
