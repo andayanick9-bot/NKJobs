@@ -51,7 +51,7 @@ public class PlayerDataManager implements Listener {
         if (d != null) save(d);
     }
 
-    private void autosave() {
+    public void autosave() {
         for (PlayerData d : cache.values()) {
             if (d.isDirty()) save(d);
         }
