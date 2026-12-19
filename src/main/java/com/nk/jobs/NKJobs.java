@@ -6,6 +6,7 @@ import com.nk.jobs.data.PlayerDataManager;
 import com.nk.jobs.gui.GuiConfig;
 import com.nk.jobs.gui.LeaderboardMenu;
 import com.nk.jobs.gui.MenuManager;
+import com.nk.jobs.gui.QuestMenu;
 import com.nk.jobs.hook.EconomyHook;
 import com.nk.jobs.job.BlockTracker;
 import com.nk.jobs.job.JobManager;
@@ -15,6 +16,7 @@ import com.nk.jobs.leaderboard.LeaderboardManager;
 import com.nk.jobs.listener.ActivityListener;
 import com.nk.jobs.listener.BreakListener;
 import com.nk.jobs.listener.ExplorerManager;
+import com.nk.jobs.quest.QuestManager;
 import com.nk.jobs.storage.Database;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -35,6 +37,8 @@ public class NKJobs extends JavaPlugin {
     private LeaderboardManager leaderboardManager;
     private LeaderboardMenu leaderboardMenu;
     private Messages messages;
+    private QuestManager questManager;
+    private QuestMenu questMenu;
 
     @Override
     public void onEnable() {
@@ -62,6 +66,8 @@ public class NKJobs extends JavaPlugin {
         menuManager = new MenuManager(this);
         leaderboardManager = new LeaderboardManager(this);
         leaderboardMenu = new LeaderboardMenu(this);
+        questManager = new QuestManager(this);
+        questMenu = new QuestMenu(this);
 
         getServer().getPluginManager().registerEvents(playerData, this);
         getServer().getPluginManager().registerEvents(blockTracker, this);
@@ -70,6 +76,8 @@ public class NKJobs extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new ExplorerManager(this, rewardManager), this);
         getServer().getPluginManager().registerEvents(menuManager, this);
         getServer().getPluginManager().registerEvents(leaderboardMenu, this);
+        getServer().getPluginManager().registerEvents(questManager, this);
+        getServer().getPluginManager().registerEvents(questMenu, this);
 
         PluginCommand jobs = getCommand("jobs");
         if (jobs != null) {
@@ -90,6 +98,7 @@ public class NKJobs extends JavaPlugin {
     @Override
     public void onDisable() {
         if (playerData != null) playerData.saveAll();
+        if (questManager != null) questManager.saveAll();
         if (database != null) database.close();
         getLogger().info("NKJobs disabled!");
     }
@@ -105,4 +114,6 @@ public class NKJobs extends JavaPlugin {
     public LeaderboardManager getLeaderboardManager() { return leaderboardManager; }
     public LeaderboardMenu getLeaderboardMenu() { return leaderboardMenu; }
     public Messages getMessages() { return messages; }
+    public QuestManager getQuestManager() { return questManager; }
+    public QuestMenu getQuestMenu() { return questMenu; }
 }
