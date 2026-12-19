@@ -44,9 +44,11 @@ public class JobsAdminCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage(m.get("no-permission"));
             return true;
         }
-        if (args.length == 0) {
-            usage(sender);
+                 if (args.length == 0) {
+            if (sender instanceof Player p) plugin.getAdminMenu().openMain(p);
+            else usage(sender);
             return true;
+                 }
         }
         String sub = args[0].toLowerCase();
         switch (sub) {
