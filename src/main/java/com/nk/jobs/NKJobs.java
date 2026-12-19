@@ -8,6 +8,7 @@ import com.nk.jobs.gui.LeaderboardMenu;
 import com.nk.jobs.gui.MenuManager;
 import com.nk.jobs.gui.QuestMenu;
 import com.nk.jobs.hook.EconomyHook;
+import com.nk.jobs.hook.NKJobsExpansion;
 import com.nk.jobs.job.BlockTracker;
 import com.nk.jobs.job.JobManager;
 import com.nk.jobs.job.LevelCalculator;
@@ -39,6 +40,7 @@ public class NKJobs extends JavaPlugin {
     private Messages messages;
     private QuestManager questManager;
     private QuestMenu questMenu;
+    private Object papiExpansion; // Object para hindi ma-load ang PlaceholderAPI classes kung wala ito
 
     @Override
     public void onEnable() {
@@ -92,11 +94,21 @@ public class NKJobs extends JavaPlugin {
             admin.setTabCompleter(handler);
         }
 
+        if (getServer().getPluginManager().getPlugin("PlaceholderAPI") != null) {
+            NKJobsExpansion expansion = new NKJobsExpansion(this);
+            expansion.register();
+            papiExpansion = expansion;
+            getLogger().info("PlaceholderAPI expansion registered (%nkjobs_...%).");
+        }
+
         getLogger().info("NKJobs enabled!");
     }
 
     @Override
     public void onDisable() {
+        if (papiExpansion != null) {
+            ((NKJobsExpansion) papiExpansion).unregister();
+        }
         if (playerData != null) playerData.saveAll();
         if (questManager != null) questManager.saveAll();
         if (database != null) database.close();
