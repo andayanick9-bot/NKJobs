@@ -1,10 +1,19 @@
 name: NKJobs
 version: 1.0.0
 main: com.nk.jobs.NKJobs
-api-version: '1.21'
+api-version: '26.3'
 softdepend: [Vault, PlaceholderAPI, ReaperCore]
 commands:
   jobs:
     description: Open the jobs menu
+    permission: nkjobs.use
   jobsadmin:
     description: NKJobs admin commands
+    permission: nkjobs.admin
+permissions:
+  nkjobs.use:
+    description: Use /jobs
+    default: true
+  nkjobs.admin:
+    description: Use /jobsadmin
+    default: op
