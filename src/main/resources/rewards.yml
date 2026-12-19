@@ -46,3 +46,55 @@ lumberjack:
   MANGROVE_LOG: {money: 3, xp: 3}
   CHERRY_LOG: {money: 3, xp: 3}
   PALE_OAK_LOG: {money: 3, xp: 3}
+fisherman:
+  COD: {money: 3, xp: 3}
+  SALMON: {money: 4, xp: 4}
+  TROPICAL_FISH: {money: 8, xp: 8}
+  PUFFERFISH: {money: 6, xp: 6}
+  # Treasure
+  ENCHANTED_BOOK: {money: 40, xp: 25}
+  NAME_TAG: {money: 30, xp: 20}
+  SADDLE: {money: 50, xp: 30}
+  NAUTILUS_SHELL: {money: 35, xp: 20}
+  BOW: {money: 10, xp: 8}
+  FISHING_ROD: {money: 10, xp: 8}
+
+# Pangalan ng EntityType (hal. ZOMBIE)
+hunter:
+  ZOMBIE: {money: 4, xp: 4}
+  SKELETON: {money: 4, xp: 4}
+  CREEPER: {money: 6, xp: 6}
+  SPIDER: {money: 4, xp: 4}
+  ENDERMAN: {money: 10, xp: 10}
+  WITCH: {money: 10, xp: 8}
+  BLAZE: {money: 10, xp: 10}
+  WITHER_SKELETON: {money: 15, xp: 15}
+  COW: {money: 1, xp: 1}
+  PIG: {money: 1, xp: 1}
+  SHEEP: {money: 1, xp: 1}
+  CHICKEN: {money: 1, xp: 1}
+
+# Pangalan ng Material na nilagay
+builder:
+  STONE_BRICKS: {money: 0.5, xp: 1}
+  BRICKS: {money: 0.5, xp: 1}
+  OAK_PLANKS: {money: 0.3, xp: 1}
+  SPRUCE_PLANKS: {money: 0.3, xp: 1}
+  GLASS: {money: 0.5, xp: 1}
+  QUARTZ_BLOCK: {money: 1, xp: 2}
+  SMOOTH_STONE: {money: 0.4, xp: 1}
+
+# Pangalan ng biome (hal. PLAINS). Isang beses lang ang reward kada biome.
+explorer:
+  PLAINS: {money: 20, xp: 20}
+  FOREST: {money: 20, xp: 20}
+  DESERT: {money: 30, xp: 25}
+  TAIGA: {money: 25, xp: 20}
+  SAVANNA: {money: 30, xp: 25}
+  SWAMP: {money: 30, xp: 25}
+  JUNGLE: {money: 50, xp: 40}
+  BADLANDS: {money: 60, xp: 45}
+  MUSHROOM_FIELDS: {money: 150, xp: 100}
+  CHERRY_GROVE: {money: 60, xp: 45}
+  ICE_SPIKES: {money: 80, xp: 60}
+  DEEP_DARK: {money: 120, xp: 80}
