@@ -18,9 +18,8 @@ import java.util.Locale;
 
 public class JobsAdminCommand implements CommandExecutor, TabCompleter {
 
-    private static final List<String> SUBS = List.of(
-            "reload", "setlevel", "setxp", "addxp", "addmoney", "reset", "removejob");
-
+        private static final List<String> SUBS = List.of(
+            "reload", "setlevel", "setxp", "addxp", "addmoney", "reset", "removejob", "givequest");
     private final NKJobs plugin;
 
     public JobsAdminCommand(NKJobs plugin) {
@@ -56,10 +55,12 @@ public class JobsAdminCommand implements CommandExecutor, TabCompleter {
                 plugin.getRewardManager().reload();
                 plugin.getGuiConfig().reload();
                 plugin.getMessages().reload();
+                plugin.getQuestManager().reload();
                 audit(sender, "reload", "-", "-");
                 sender.sendMessage(plugin.getMessages().get("reloaded"));
             }
             case "setlevel", "setxp", "addxp", "addmoney" -> numeric(sender, sub, args);
+            case "givequest" -> giveQuest(sender, args);
             case "reset" -> reset(sender, args);
             case "removejob" -> removeJob(sender, args);
             default -> usage(sender);
@@ -216,7 +217,29 @@ public class JobsAdminCommand implements CommandExecutor, TabCompleter {
         audit(sender, "removejob", target.getName(), job.key());
         sender.sendMessage(m.get("removejob-done", "player", target.getName(), "job", job.key()));
     }
-
+    private void giveQuest(CommandSender sender, String[] args) {
+        Messages m = plugin.getMessages();
+        if (args.length < 3) {
+            sender.sendMessage(m.raw("usage-givequest"));
+            return;
+        }
+        Player target = plugin.getServer().getPlayerExact(args[1]);
+        if (target == null) {
+            sender.sendMessage(m.get("player-not-found", "player", args[1]));
+            return;
+        }
+        com.nk.jobs.quest.QuestDef def = plugin.getQuestManager().getDef(args[2]);
+        if (def == null) {
+            sender.sendMessage(m.get("unknown-quest", "quest", args[2]));
+            return;
+        }
+        if (!plugin.getQuestManager().give(target, def)) {
+            sender.sendMessage(m.get("quest-give-failed", "player", target.getName(), "quest", def.id()));
+            return;
+        }
+        audit(sender, "givequest", target.getName(), def.id());
+        sender.sendMessage(m.get("quest-given", "quest", def.id(), "player", target.getName()));
+    }
     @Override
     public List<String> onTabComplete(CommandSender sender, Command cmd, String alias, String[] args) {
         List<String> out = new ArrayList<>();
