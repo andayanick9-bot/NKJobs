@@ -56,6 +56,7 @@ public class RewardManager {
 
         plugin.getJobManager().reward(p, job, money, xp);
         d.job(job).addStat(key.toLowerCase(), 1);
+        plugin.getQuestManager().record(p, job, key);
         return true;
     }
 }
