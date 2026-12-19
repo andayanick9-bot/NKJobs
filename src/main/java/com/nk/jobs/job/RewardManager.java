@@ -37,10 +37,11 @@ public class RewardManager {
         return s.getDouble(name, 0);
     }
 
-    /** Magbibigay ng reward kung may entry sa rewards.yml at active ang job. */
+    /** Magbibigay ng reward kung may entry sa rewards.yml, enabled ang job, at active ang player. */
     public boolean give(Player p, JobType job, String key) {
         ConfigurationSection s = cfg.getConfigurationSection(job.key() + "." + key.toUpperCase());
         if (s == null) return false;
+        if (!plugin.getGuiConfig().isEnabled(job)) return false;
 
         PlayerData d = plugin.getPlayerData().get(p.getUniqueId());
         if (d == null || !d.isActive(job)) return false;
