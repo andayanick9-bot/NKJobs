@@ -1,10 +1,15 @@
 package com.nk.jobs;
 
+import com.nk.jobs.command.JobsCommand;
 import com.nk.jobs.data.PlayerDataManager;
 import com.nk.jobs.hook.EconomyHook;
+import com.nk.jobs.job.BlockTracker;
 import com.nk.jobs.job.JobManager;
 import com.nk.jobs.job.LevelCalculator;
+import com.nk.jobs.job.RewardManager;
+import com.nk.jobs.listener.BreakListener;
 import com.nk.jobs.storage.Database;
+import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.sql.SQLException;
@@ -16,6 +21,8 @@ public class NKJobs extends JavaPlugin {
     private EconomyHook economy;
     private LevelCalculator levelCalculator;
     private JobManager jobManager;
+    private RewardManager rewardManager;
+    private BlockTracker blockTracker;
 
     @Override
     public void onEnable() {
@@ -35,8 +42,20 @@ public class NKJobs extends JavaPlugin {
         }
         levelCalculator = new LevelCalculator(this);
         jobManager = new JobManager(this);
+        rewardManager = new RewardManager(this);
+        blockTracker = new BlockTracker(this);
         playerData = new PlayerDataManager(this);
+
         getServer().getPluginManager().registerEvents(playerData, this);
+        getServer().getPluginManager().registerEvents(blockTracker, this);
+        getServer().getPluginManager().registerEvents(new BreakListener(this, blockTracker, rewardManager), this);
+
+        PluginCommand jobs = getCommand("jobs");
+        if (jobs != null) {
+            JobsCommand handler = new JobsCommand(this);
+            jobs.setExecutor(handler);
+            jobs.setTabCompleter(handler);
+        }
 
         getLogger().info("NKJobs enabled!");
     }
@@ -53,4 +72,5 @@ public class NKJobs extends JavaPlugin {
     public EconomyHook getEconomy() { return economy; }
     public LevelCalculator getLevelCalculator() { return levelCalculator; }
     public JobManager getJobManager() { return jobManager; }
+    public RewardManager getRewardManager() { return rewardManager; }
 }
