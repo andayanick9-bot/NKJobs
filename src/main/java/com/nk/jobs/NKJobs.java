@@ -7,7 +7,9 @@ import com.nk.jobs.job.BlockTracker;
 import com.nk.jobs.job.JobManager;
 import com.nk.jobs.job.LevelCalculator;
 import com.nk.jobs.job.RewardManager;
+import com.nk.jobs.listener.ActivityListener;
 import com.nk.jobs.listener.BreakListener;
+import com.nk.jobs.listener.ExplorerManager;
 import com.nk.jobs.storage.Database;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -49,6 +51,8 @@ public class NKJobs extends JavaPlugin {
         getServer().getPluginManager().registerEvents(playerData, this);
         getServer().getPluginManager().registerEvents(blockTracker, this);
         getServer().getPluginManager().registerEvents(new BreakListener(this, blockTracker, rewardManager), this);
+        getServer().getPluginManager().registerEvents(new ActivityListener(this, rewardManager), this);
+        getServer().getPluginManager().registerEvents(new ExplorerManager(this, rewardManager), this);
 
         PluginCommand jobs = getCommand("jobs");
         if (jobs != null) {
