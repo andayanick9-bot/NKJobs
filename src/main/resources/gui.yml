@@ -1,0 +1,8 @@
+titles:
+  main: "<dark_gray>NKJobs - Menu"
+  all-jobs: "<dark_gray>Lahat ng Jobs"
+  active-jobs: "<dark_gray>Mga Active Jobs Ko"
+  stats: "<dark_gray>Job Statistics"
+  job-info: "<dark_gray>Job Info"
+  confirm: "<dark_gray>Kumpirmahin"
+filler: GRAY_STAINED_GLASS_PANE
