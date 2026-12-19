@@ -1,0 +1,96 @@
+settings:
+  daily-count: 2        # ilang daily quests kada player
+  weekly-count: 1       # ilang weekly quests kada player
+  custom-expire-hours: 0   # 0 = hindi nag-e-expire ang custom quest
+
+# type: daily | weekly | custom
+# targets: pangalan ng block/mob/item (parehong key sa rewards.yml). "*" = kahit ano.
+quests:
+  miner_iron_64:
+    job: miner
+    type: daily
+    name: "Mine 64 iron ores"
+    targets: [IRON_ORE, DEEPSLATE_IRON_ORE]
+    amount: 64
+    money: 300
+    xp: 150
+  miner_gold_32:
+    job: miner
+    type: daily
+    name: "Mine 32 gold ores"
+    targets: [GOLD_ORE, DEEPSLATE_GOLD_ORE]
+    amount: 32
+    money: 300
+    xp: 150
+  miner_diamond_5:
+    job: miner
+    type: weekly
+    name: "Mine 5 diamonds"
+    targets: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE]
+    amount: 5
+    money: 800
+    xp: 400
+  farmer_wheat_128:
+    job: farmer
+    type: daily
+    name: "Harvest 128 wheat"
+    targets: [WHEAT]
+    amount: 128
+    money: 300
+    xp: 150
+  farmer_carrot_64:
+    job: farmer
+    type: daily
+    name: "Harvest 64 carrots"
+    targets: [CARROTS]
+    amount: 64
+    money: 200
+    xp: 100
+  lumberjack_oak_100:
+    job: lumberjack
+    type: daily
+    name: "Break 100 oak logs"
+    targets: [OAK_LOG]
+    amount: 100
+    money: 250
+    xp: 120
+  fisherman_fish_20:
+    job: fisherman
+    type: daily
+    name: "Catch 20 fish"
+    targets: [COD, SALMON, TROPICAL_FISH, PUFFERFISH]
+    amount: 20
+    money: 250
+    xp: 120
+  hunter_zombie_30:
+    job: hunter
+    type: daily
+    name: "Kill 30 zombies"
+    targets: [ZOMBIE]
+    amount: 30
+    money: 300
+    xp: 150
+  builder_any_200:
+    job: builder
+    type: weekly
+    name: "Place 200 approved blocks"
+    targets: ["*"]
+    amount: 200
+    money: 400
+    xp: 200
+  explorer_biomes_3:
+    job: explorer
+    type: weekly
+    name: "Discover 3 new biomes"
+    targets: ["*"]
+    amount: 3
+    money: 500
+    xp: 250
+  miner_debris_3:
+    job: miner
+    type: custom
+    name: "Mine 3 ancient debris"
+    targets: [ANCIENT_DEBRIS]
+    amount: 3
+    money: 1000
+    xp: 500
