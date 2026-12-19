@@ -254,6 +254,7 @@ public class MenuManager implements Listener {
                 if (slot == 11) openAllJobs(p);
                 else if (slot == 13) openActive(p);
                 else if (slot == 15) openStats(p);
+                else if (slot == 22) plugin.getLeaderboardMenu().openCategories(p);
             }
             case ALL_JOBS -> {
                 if (slot == 22) {
