@@ -23,6 +23,9 @@ anti-abuse:
   enabled: true
   ignore-creative: true
   block-placed-tracking: true
+    hunter-ignore-spawner: true
+  builder-cooldown-seconds: 300
+  builder-max-per-minute: 30
 
 level-up:
   sound: ENTITY_PLAYER_LEVELUP
