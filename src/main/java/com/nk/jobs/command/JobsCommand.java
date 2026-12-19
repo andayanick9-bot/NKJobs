@@ -11,6 +11,7 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
+import com.nk.jobs.leaderboard.LeaderboardManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -81,6 +82,34 @@ public class JobsCommand implements CommandExecutor, TabCompleter {
                 }
                 plugin.getMenuManager().openJobInfo(p, t);
             }
+                            case "top" -> {
+                if (args.length < 2) {
+                    plugin.getLeaderboardMenu().openCategories(p);
+                    return true;
+                }
+                String cat = args[1].toLowerCase();
+                if (!LeaderboardManager.CATEGORIES.contains(cat)) {
+                    p.sendMessage(MM.deserialize("<red>Hindi kilalang category. Subukan: "
+                            + String.join(", ", LeaderboardManager.CATEGORIES)));
+                    return true;
+                }
+                plugin.getLeaderboardManager().top(cat).thenAccept(list ->
+                        plugin.getServer().getScheduler().runTask(plugin, () -> {
+                            if (!p.isOnline()) return;
+                            p.sendMessage(MM.deserialize("<gold>Top 10 - <yellow>"
+                                    + plugin.getLeaderboardMenu().label(cat)));
+                            if (list.isEmpty()) {
+                                p.sendMessage(MM.deserialize("<gray>Wala pang laman."));
+                                return;
+                            }
+                            int rank = 1;
+                            for (LeaderboardManager.Entry en : list) {
+                                p.sendMessage(MM.deserialize("<yellow>#" + rank++ + " <white>"
+                                        + plugin.getLeaderboardMenu().name(en.uuid()) + " <gray>- <green>"
+                                        + plugin.getLeaderboardMenu().formatValue(cat, en.value())));
+                            }
+                        }));
+                            }
             default -> {
                 p.sendMessage(MM.deserialize("<gold>NKJobs <gray>- Mga command:"));
                 p.sendMessage(MM.deserialize("<yellow>/jobs join <job> <gray>- sumali"));
@@ -94,11 +123,11 @@ public class JobsCommand implements CommandExecutor, TabCompleter {
         return true;
     }
 
-        @Override
+    @Override
     public List<String> onTabComplete(CommandSender sender, Command cmd, String alias, String[] args) {
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
-            for (String s : List.of("join", "leave", "stats", "select", "info", "help")) {
+            for (String s : List.of("join", "leave", "stats", "select", "info", "top", "help")) {
                 if (s.startsWith(args[0].toLowerCase())) out.add(s);
             }
         } else if (args.length == 2 && (args[0].equalsIgnoreCase("join")
@@ -107,7 +136,10 @@ public class JobsCommand implements CommandExecutor, TabCompleter {
             for (JobType t : JobType.values()) {
                 if (t.key().startsWith(args[1].toLowerCase())) out.add(t.key());
             }
+        } else if (args.length == 2 && args[0].equalsIgnoreCase("top")) {
+            for (String s : LeaderboardManager.CATEGORIES) {
+                if (s.startsWith(args[1].toLowerCase())) out.add(s);
+            }
         }
         return out;
     }
-}
