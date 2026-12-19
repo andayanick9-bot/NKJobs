@@ -8,8 +8,9 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
-      - run: mvn -B package
+          java-version: 25
+          cache: maven
+      - run: mvn -B -ntp package
       - uses: actions/upload-artifact@v4
         with:
           name: NKJobs
