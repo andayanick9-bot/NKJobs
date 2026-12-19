@@ -5,4 +5,6 @@ titles:
   stats: "<dark_gray>Job Statistics"
   job-info: "<dark_gray>Job Info"
   confirm: "<dark_gray>Kumpirmahin"
+  leaderboards: "<dark_gray>Leaderboards"
+  quests: "<dark_gray>Job Quests"
 filler: GRAY_STAINED_GLASS_PANE
