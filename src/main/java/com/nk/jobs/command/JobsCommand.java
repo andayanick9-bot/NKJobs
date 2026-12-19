@@ -94,14 +94,16 @@ public class JobsCommand implements CommandExecutor, TabCompleter {
         return true;
     }
 
-    @Override
+        @Override
     public List<String> onTabComplete(CommandSender sender, Command cmd, String alias, String[] args) {
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
-            for (String s : List.of("join", "leave", "stats")) {
+            for (String s : List.of("join", "leave", "stats", "select", "info", "help")) {
                 if (s.startsWith(args[0].toLowerCase())) out.add(s);
             }
-        } else if (args.length == 2 && (args[0].equalsIgnoreCase("join") || args[0].equalsIgnoreCase("leave"))) {
+        } else if (args.length == 2 && (args[0].equalsIgnoreCase("join")
+                || args[0].equalsIgnoreCase("leave")
+                || args[0].equalsIgnoreCase("info"))) {
             for (JobType t : JobType.values()) {
                 if (t.key().startsWith(args[1].toLowerCase())) out.add(t.key());
             }
