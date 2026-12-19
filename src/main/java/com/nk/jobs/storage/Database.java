@@ -95,9 +95,9 @@ public class Database {
                     + "uuid VARCHAR(36) NOT NULL, kind VARCHAR(16) NOT NULL, "
                     + "key_name VARCHAR(128) NOT NULL, found_at BIGINT NOT NULL, "
                     + "PRIMARY KEY (uuid, kind, key_name))");
-            st.executeUpdate("CREATE TABLE IF NOT EXISTS audit_log ("
-                    + "id " + autoId + ", ts BIGINT NOT NULL, actor VARCHAR(64) NOT NULL, "
-                    + "action VARCHAR(64) NOT NULL, target VARCHAR(64), details VARCHAR(255))");
+                        st.executeUpdate("CREATE TABLE IF NOT EXISTS active_jobs ("
+                    + "uuid VARCHAR(36) NOT NULL, job VARCHAR(32) NOT NULL, "
+                    + "PRIMARY KEY (uuid, job))");
         }
     }
 
