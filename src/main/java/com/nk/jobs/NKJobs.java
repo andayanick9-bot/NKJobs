@@ -2,6 +2,8 @@ package com.nk.jobs;
 
 import com.nk.jobs.command.JobsCommand;
 import com.nk.jobs.data.PlayerDataManager;
+import com.nk.jobs.gui.GuiConfig;
+import com.nk.jobs.gui.MenuManager;
 import com.nk.jobs.hook.EconomyHook;
 import com.nk.jobs.job.BlockTracker;
 import com.nk.jobs.job.JobManager;
@@ -25,6 +27,8 @@ public class NKJobs extends JavaPlugin {
     private JobManager jobManager;
     private RewardManager rewardManager;
     private BlockTracker blockTracker;
+    private GuiConfig guiConfig;
+    private MenuManager menuManager;
 
     @Override
     public void onEnable() {
@@ -43,16 +47,19 @@ public class NKJobs extends JavaPlugin {
             getLogger().warning("Walang Vault economy na nakita (susubukan ulit kapag may reward).");
         }
         levelCalculator = new LevelCalculator(this);
+        guiConfig = new GuiConfig(this);
         jobManager = new JobManager(this);
         rewardManager = new RewardManager(this);
         blockTracker = new BlockTracker(this);
         playerData = new PlayerDataManager(this);
+        menuManager = new MenuManager(this);
 
         getServer().getPluginManager().registerEvents(playerData, this);
         getServer().getPluginManager().registerEvents(blockTracker, this);
         getServer().getPluginManager().registerEvents(new BreakListener(this, blockTracker, rewardManager), this);
         getServer().getPluginManager().registerEvents(new ActivityListener(this, rewardManager), this);
         getServer().getPluginManager().registerEvents(new ExplorerManager(this, rewardManager), this);
+        getServer().getPluginManager().registerEvents(menuManager, this);
 
         PluginCommand jobs = getCommand("jobs");
         if (jobs != null) {
@@ -77,4 +84,6 @@ public class NKJobs extends JavaPlugin {
     public LevelCalculator getLevelCalculator() { return levelCalculator; }
     public JobManager getJobManager() { return jobManager; }
     public RewardManager getRewardManager() { return rewardManager; }
+    public GuiConfig getGuiConfig() { return guiConfig; }
+    public MenuManager getMenuManager() { return menuManager; }
 }
