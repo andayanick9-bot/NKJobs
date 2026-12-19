@@ -35,7 +35,7 @@ public class JobsCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage("Para sa players lang ang command na ito.");
             return true;
         }
-        String sub = args.length == 0 ? "help" : args[0].toLowerCase();
+        String sub = args.length == 0 ? "menu" : args[0].toLowerCase();
         switch (sub) {
             case "join" -> {
                 JobType t = args.length > 1 ? JobType.fromString(args[1]) : null;
@@ -70,6 +70,16 @@ public class JobsCommand implements CommandExecutor, TabCompleter {
                             + "</green> | XP <aqua>" + fmt(j.xp) + "/" + fmt(need)
                             + "</aqua> | Kinita: <gold>$" + fmt(j.earned)));
                 }
+            }
+                            case "menu" -> plugin.getMenuManager().openMain(p);
+            case "select" -> plugin.getMenuManager().openAllJobs(p);
+            case "info" -> {
+                JobType t = args.length > 1 ? JobType.fromString(args[1]) : null;
+                if (t == null) {
+                    p.sendMessage(MM.deserialize("<red>Gamitin: /jobs info <job>"));
+                    return true;
+                }
+                plugin.getMenuManager().openJobInfo(p, t);
             }
             default -> {
                 p.sendMessage(MM.deserialize("<gold>NKJobs <gray>- Mga command:"));
