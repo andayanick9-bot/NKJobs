@@ -8,6 +8,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,6 +36,18 @@ public class GuiConfig {
 
     public boolean isEnabled(JobType t) {
         return jobs.getBoolean(t.key() + ".enabled", true);
+    }
+
+    /** Isinusulat agad sa jobs.yml. False kung hindi na-save. */
+    public boolean setEnabled(JobType t, boolean enabled) {
+        jobs.set(t.key() + ".enabled", enabled);
+        try {
+            jobs.save(new File(plugin.getDataFolder(), "jobs.yml"));
+            return true;
+        } catch (IOException e) {
+            plugin.getLogger().severe("Hindi ma-save ang jobs.yml: " + e.getMessage());
+            return false;
+        }
     }
 
     public List<JobType> enabledJobs() {
