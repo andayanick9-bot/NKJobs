@@ -83,7 +83,9 @@ public class QuestManager implements Listener {
     public QuestDef getDef(String id) {
         return defs.get(id);
     }
-
+    public java.util.Collection<QuestDef> allDefs() {
+        return defs.values();
+    }
     public Map<String, QuestProgress> progressOf(UUID uuid) {
         return cache.get(uuid);
     }
