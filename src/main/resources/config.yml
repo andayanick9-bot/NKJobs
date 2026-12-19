@@ -1,0 +1,29 @@
+storage:
+  type: sqlite          # sqlite o mysql
+  sqlite-file: nkjobs.db
+  mysql:
+    host: localhost
+    port: 3306
+    database: nkjobs
+    username: root
+    password: ""
+
+max-active-jobs: 2
+
+# XP kailangan para sa susunod na level = a*level^2 + b*level + c
+# Default: L1=100, L2=250, L3=450, L4=700, L5=1000
+xp-formula:
+  a: 25
+  b: 75
+  c: 0
+
+max-level: 100
+
+anti-abuse:
+  enabled: true
+  ignore-creative: true
+  block-placed-tracking: true
+
+level-up:
+  sound: ENTITY_PLAYER_LEVELUP
+  title: true
