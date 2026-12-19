@@ -1,5 +1,6 @@
 package com.nk.jobs;
 
+import com.nk.jobs.command.JobsAdminCommand;
 import com.nk.jobs.command.JobsCommand;
 import com.nk.jobs.data.PlayerDataManager;
 import com.nk.jobs.gui.GuiConfig;
@@ -33,6 +34,7 @@ public class NKJobs extends JavaPlugin {
     private MenuManager menuManager;
     private LeaderboardManager leaderboardManager;
     private LeaderboardMenu leaderboardMenu;
+    private Messages messages;
 
     @Override
     public void onEnable() {
@@ -50,6 +52,7 @@ public class NKJobs extends JavaPlugin {
         if (!economy.setup()) {
             getLogger().warning("Walang Vault economy na nakita (susubukan ulit kapag may reward).");
         }
+        messages = new Messages(this);
         levelCalculator = new LevelCalculator(this);
         guiConfig = new GuiConfig(this);
         jobManager = new JobManager(this);
@@ -74,6 +77,12 @@ public class NKJobs extends JavaPlugin {
             jobs.setExecutor(handler);
             jobs.setTabCompleter(handler);
         }
+        PluginCommand admin = getCommand("jobsadmin");
+        if (admin != null) {
+            JobsAdminCommand handler = new JobsAdminCommand(this);
+            admin.setExecutor(handler);
+            admin.setTabCompleter(handler);
+        }
 
         getLogger().info("NKJobs enabled!");
     }
@@ -95,4 +104,5 @@ public class NKJobs extends JavaPlugin {
     public MenuManager getMenuManager() { return menuManager; }
     public LeaderboardManager getLeaderboardManager() { return leaderboardManager; }
     public LeaderboardMenu getLeaderboardMenu() { return leaderboardMenu; }
+    public Messages getMessages() { return messages; }
 }
