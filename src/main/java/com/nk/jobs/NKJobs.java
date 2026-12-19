@@ -3,12 +3,14 @@ package com.nk.jobs;
 import com.nk.jobs.command.JobsCommand;
 import com.nk.jobs.data.PlayerDataManager;
 import com.nk.jobs.gui.GuiConfig;
+import com.nk.jobs.gui.LeaderboardMenu;
 import com.nk.jobs.gui.MenuManager;
 import com.nk.jobs.hook.EconomyHook;
 import com.nk.jobs.job.BlockTracker;
 import com.nk.jobs.job.JobManager;
 import com.nk.jobs.job.LevelCalculator;
 import com.nk.jobs.job.RewardManager;
+import com.nk.jobs.leaderboard.LeaderboardManager;
 import com.nk.jobs.listener.ActivityListener;
 import com.nk.jobs.listener.BreakListener;
 import com.nk.jobs.listener.ExplorerManager;
@@ -29,6 +31,8 @@ public class NKJobs extends JavaPlugin {
     private BlockTracker blockTracker;
     private GuiConfig guiConfig;
     private MenuManager menuManager;
+    private LeaderboardManager leaderboardManager;
+    private LeaderboardMenu leaderboardMenu;
 
     @Override
     public void onEnable() {
@@ -53,6 +57,8 @@ public class NKJobs extends JavaPlugin {
         blockTracker = new BlockTracker(this);
         playerData = new PlayerDataManager(this);
         menuManager = new MenuManager(this);
+        leaderboardManager = new LeaderboardManager(this);
+        leaderboardMenu = new LeaderboardMenu(this);
 
         getServer().getPluginManager().registerEvents(playerData, this);
         getServer().getPluginManager().registerEvents(blockTracker, this);
@@ -60,6 +66,7 @@ public class NKJobs extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new ActivityListener(this, rewardManager), this);
         getServer().getPluginManager().registerEvents(new ExplorerManager(this, rewardManager), this);
         getServer().getPluginManager().registerEvents(menuManager, this);
+        getServer().getPluginManager().registerEvents(leaderboardMenu, this);
 
         PluginCommand jobs = getCommand("jobs");
         if (jobs != null) {
@@ -86,4 +93,6 @@ public class NKJobs extends JavaPlugin {
     public RewardManager getRewardManager() { return rewardManager; }
     public GuiConfig getGuiConfig() { return guiConfig; }
     public MenuManager getMenuManager() { return menuManager; }
+    public LeaderboardManager getLeaderboardManager() { return leaderboardManager; }
+    public LeaderboardMenu getLeaderboardMenu() { return leaderboardMenu; }
 }
