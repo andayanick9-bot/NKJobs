@@ -140,6 +140,8 @@ public class MenuManager implements Listener {
                 List.of("<gray>Ang mga job na sinalihan mo.")));
         inv.setItem(15, item(Material.WRITABLE_BOOK, "<gold>Job Statistics",
                 List.of("<gray>Level, kita, at stats mo.")));
+                inv.setItem(22, item(Material.GOLD_BLOCK, "<gold>Leaderboards",
+                List.of("<gray>Ang pinakamataas na players.")));
         p.openInventory(inv);
     }
 
