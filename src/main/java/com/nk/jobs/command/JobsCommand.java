@@ -5,13 +5,13 @@ import com.nk.jobs.NKJobs;
 import com.nk.jobs.data.JobData;
 import com.nk.jobs.data.PlayerData;
 import com.nk.jobs.job.JobManager;
+import com.nk.jobs.leaderboard.LeaderboardManager;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
-import com.nk.jobs.leaderboard.LeaderboardManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +20,9 @@ import java.util.Locale;
 public class JobsCommand implements CommandExecutor, TabCompleter {
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
+    private static final List<String> SUBS = List.of(
+            "join", "leave", "stats", "select", "info", "top", "quests", "help");
+
     private final NKJobs plugin;
 
     public JobsCommand(NKJobs plugin) {
@@ -38,6 +41,17 @@ public class JobsCommand implements CommandExecutor, TabCompleter {
         }
         String sub = args.length == 0 ? "menu" : args[0].toLowerCase();
         switch (sub) {
+            case "menu" -> plugin.getMenuManager().openMain(p);
+            case "select" -> plugin.getMenuManager().openAllJobs(p);
+            case "quests" -> plugin.getQuestMenu().open(p);
+            case "info" -> {
+                JobType t = args.length > 1 ? JobType.fromString(args[1]) : null;
+                if (t == null) {
+                    p.sendMessage(MM.deserialize("<red>Gamitin: /jobs info <job>"));
+                    return true;
+                }
+                plugin.getMenuManager().openJobInfo(p, t);
+            }
             case "join" -> {
                 JobType t = args.length > 1 ? JobType.fromString(args[1]) : null;
                 if (t == null) {
@@ -72,17 +86,7 @@ public class JobsCommand implements CommandExecutor, TabCompleter {
                             + "</aqua> | Kinita: <gold>$" + fmt(j.earned)));
                 }
             }
-                            case "menu" -> plugin.getMenuManager().openMain(p);
-            case "select" -> plugin.getMenuManager().openAllJobs(p);
-            case "info" -> {
-                JobType t = args.length > 1 ? JobType.fromString(args[1]) : null;
-                if (t == null) {
-                    p.sendMessage(MM.deserialize("<red>Gamitin: /jobs info <job>"));
-                    return true;
-                }
-                plugin.getMenuManager().openJobInfo(p, t);
-            }
-                            case "top" -> {
+            case "top" -> {
                 if (args.length < 2) {
                     plugin.getLeaderboardMenu().openCategories(p);
                     return true;
@@ -109,12 +113,15 @@ public class JobsCommand implements CommandExecutor, TabCompleter {
                                         + plugin.getLeaderboardMenu().formatValue(cat, en.value())));
                             }
                         }));
-                            }
+            }
             default -> {
                 p.sendMessage(MM.deserialize("<gold>NKJobs <gray>- Mga command:"));
+                p.sendMessage(MM.deserialize("<yellow>/jobs <gray>- main menu"));
                 p.sendMessage(MM.deserialize("<yellow>/jobs join <job> <gray>- sumali"));
                 p.sendMessage(MM.deserialize("<yellow>/jobs leave <job> <gray>- umalis"));
-                p.sendMessage(MM.deserialize("<yellow>/jobs stats <gray>- tingnan ang level at XP"));
+                p.sendMessage(MM.deserialize("<yellow>/jobs stats <gray>- level at XP"));
+                p.sendMessage(MM.deserialize("<yellow>/jobs quests <gray>- mga quest"));
+                p.sendMessage(MM.deserialize("<yellow>/jobs top [category] <gray>- leaderboard"));
                 StringBuilder sb = new StringBuilder("<gray>Jobs: ");
                 for (JobType t : JobType.values()) sb.append(t.key()).append(" ");
                 p.sendMessage(MM.deserialize(sb.toString()));
@@ -127,7 +134,7 @@ public class JobsCommand implements CommandExecutor, TabCompleter {
     public List<String> onTabComplete(CommandSender sender, Command cmd, String alias, String[] args) {
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
-            for (String s : List.of("join", "leave", "stats", "select", "info", "top", "help")) {
+            for (String s : SUBS) {
                 if (s.startsWith(args[0].toLowerCase())) out.add(s);
             }
         } else if (args.length == 2 && (args[0].equalsIgnoreCase("join")
