@@ -3,6 +3,7 @@ package com.nk.jobs;
 import com.nk.jobs.command.JobsAdminCommand;
 import com.nk.jobs.command.JobsCommand;
 import com.nk.jobs.data.PlayerDataManager;
+import com.nk.jobs.gui.AdminMenu;
 import com.nk.jobs.gui.GuiConfig;
 import com.nk.jobs.gui.LeaderboardMenu;
 import com.nk.jobs.gui.MenuManager;
@@ -40,6 +41,7 @@ public class NKJobs extends JavaPlugin {
     private Messages messages;
     private QuestManager questManager;
     private QuestMenu questMenu;
+    private AdminMenu adminMenu;
     private Object papiExpansion; // Object para hindi ma-load ang PlaceholderAPI classes kung wala ito
 
     @Override
@@ -70,6 +72,7 @@ public class NKJobs extends JavaPlugin {
         leaderboardMenu = new LeaderboardMenu(this);
         questManager = new QuestManager(this);
         questMenu = new QuestMenu(this);
+        adminMenu = new AdminMenu(this);
 
         getServer().getPluginManager().registerEvents(playerData, this);
         getServer().getPluginManager().registerEvents(blockTracker, this);
@@ -80,6 +83,7 @@ public class NKJobs extends JavaPlugin {
         getServer().getPluginManager().registerEvents(leaderboardMenu, this);
         getServer().getPluginManager().registerEvents(questManager, this);
         getServer().getPluginManager().registerEvents(questMenu, this);
+        getServer().getPluginManager().registerEvents(adminMenu, this);
 
         PluginCommand jobs = getCommand("jobs");
         if (jobs != null) {
@@ -128,4 +132,5 @@ public class NKJobs extends JavaPlugin {
     public Messages getMessages() { return messages; }
     public QuestManager getQuestManager() { return questManager; }
     public QuestMenu getQuestMenu() { return questMenu; }
+    public AdminMenu getAdminMenu() { return adminMenu; }
 }
