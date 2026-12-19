@@ -1,0 +1,48 @@
+settings:
+  level-money-multiplier: 0.02   # +2% pera kada level (Level 1 = walang bonus)
+  max-money-per-action: 500      # 0 = walang limit
+
+# Fixed: {money: 5, xp: 5}
+# Random: {money-min: 1, money-max: 3, xp: 2}  (puwede rin xp-min / xp-max)
+# Ang pangalan ay Material name ng BLOCK (hal. CARROTS, hindi CARROT).
+
+miner:
+  COAL_ORE: {money: 5, xp: 5}
+  DEEPSLATE_COAL_ORE: {money: 5, xp: 5}
+  COPPER_ORE: {money: 4, xp: 4}
+  DEEPSLATE_COPPER_ORE: {money: 4, xp: 4}
+  IRON_ORE: {money: 10, xp: 10}
+  DEEPSLATE_IRON_ORE: {money: 10, xp: 10}
+  GOLD_ORE: {money: 15, xp: 15}
+  DEEPSLATE_GOLD_ORE: {money: 15, xp: 15}
+  NETHER_GOLD_ORE: {money-min: 3, money-max: 8, xp: 6}
+  NETHER_QUARTZ_ORE: {money: 6, xp: 6}
+  REDSTONE_ORE: {money: 8, xp: 8}
+  DEEPSLATE_REDSTONE_ORE: {money: 8, xp: 8}
+  LAPIS_ORE: {money: 8, xp: 8}
+  DEEPSLATE_LAPIS_ORE: {money: 8, xp: 8}
+  DIAMOND_ORE: {money: 50, xp: 30}
+  DEEPSLATE_DIAMOND_ORE: {money: 50, xp: 30}
+  EMERALD_ORE: {money: 60, xp: 35}
+  DEEPSLATE_EMERALD_ORE: {money: 60, xp: 35}
+  ANCIENT_DEBRIS: {money: 80, xp: 40}
+
+farmer:
+  WHEAT: {money: 3, xp: 3}
+  CARROTS: {money: 2, xp: 2}
+  POTATOES: {money: 2, xp: 2}
+  BEETROOTS: {money: 3, xp: 3}
+  NETHER_WART: {money: 4, xp: 4}
+  PUMPKIN: {money: 3, xp: 3}
+  MELON: {money: 2, xp: 2}
+
+lumberjack:
+  OAK_LOG: {money: 2, xp: 2}
+  SPRUCE_LOG: {money: 2, xp: 2}
+  BIRCH_LOG: {money-min: 1, money-max: 3, xp: 2}
+  JUNGLE_LOG: {money: 3, xp: 3}
+  ACACIA_LOG: {money: 2, xp: 2}
+  DARK_OAK_LOG: {money: 3, xp: 3}
+  MANGROVE_LOG: {money: 3, xp: 3}
+  CHERRY_LOG: {money: 3, xp: 3}
+  PALE_OAK_LOG: {money: 3, xp: 3}
