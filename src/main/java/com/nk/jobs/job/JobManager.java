@@ -28,6 +28,10 @@ public class JobManager {
             p.sendMessage(MM.deserialize("<red>Naglo-load pa ang data mo, subukan ulit mamaya."));
             return false;
         }
+                if (!plugin.getGuiConfig().isEnabled(type)) {
+            p.sendMessage(MM.deserialize("<red>Naka-disable ang job na ito."));
+            return false;
+                }
         if (d.isActive(type)) {
             p.sendMessage(MM.deserialize("<red>Nasa job na ito ka na."));
             return false;
