@@ -142,6 +142,8 @@ public class MenuManager implements Listener {
                 List.of("<gray>Level, kita, at stats mo.")));
                 inv.setItem(22, item(Material.GOLD_BLOCK, "<gold>Leaderboards",
                 List.of("<gray>Ang pinakamataas na players.")));
+                inv.setItem(20, item(Material.WRITABLE_BOOK, "<gold>Job Quests",
+                List.of("<gray>Daily at weekly quests.")));
         p.openInventory(inv);
     }
 
@@ -255,6 +257,7 @@ public class MenuManager implements Listener {
                 else if (slot == 13) openActive(p);
                 else if (slot == 15) openStats(p);
                 else if (slot == 22) plugin.getLeaderboardMenu().openCategories(p);
+                else if (slot == 20) plugin.getQuestMenu().open(p);
             }
             case ALL_JOBS -> {
                 if (slot == 22) {
