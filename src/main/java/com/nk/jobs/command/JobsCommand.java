@@ -143,3 +143,4 @@ public class JobsCommand implements CommandExecutor, TabCompleter {
         }
         return out;
     }
+}
