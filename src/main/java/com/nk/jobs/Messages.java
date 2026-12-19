@@ -6,6 +6,9 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.File;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 
 public class Messages {
 
@@ -22,19 +25,29 @@ public class Messages {
         File f = new File(plugin.getDataFolder(), "messages.yml");
         if (!f.exists()) plugin.saveResource("messages.yml", false);
         cfg = YamlConfiguration.loadConfiguration(f);
+        InputStream in = plugin.getResource("messages.yml");
+        if (in != null) {
+            cfg.setDefaults(YamlConfiguration.loadConfiguration(
+                    new InputStreamReader(in, StandardCharsets.UTF_8)));
+        }
+    }
+
+    private String str(String key, String fallback) {
+        String s = cfg.getString(key);
+        return s == null ? fallback : s;
     }
 
     /** pairs ay: pangalan ng placeholder, halaga, pangalan, halaga... */
     public Component get(String key, String... pairs) {
-        String raw = cfg.getString(key, "<red>Missing message: " + key);
+        String raw = str(key, "<red>Missing message: " + key);
         for (int i = 0; i + 1 < pairs.length; i += 2) {
             raw = raw.replace("{" + pairs[i] + "}", pairs[i + 1]);
         }
-        return MM.deserialize(cfg.getString("prefix", "") + raw);
+        return MM.deserialize(str("prefix", "") + raw);
     }
 
     /** Walang prefix (para sa mga linya ng usage). */
     public Component raw(String key) {
-        return MM.deserialize(cfg.getString(key, "<red>Missing message: " + key));
+        return MM.deserialize(str(key, "<red>Missing message: " + key));
     }
 }
