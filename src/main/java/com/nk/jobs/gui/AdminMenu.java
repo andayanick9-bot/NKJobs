@@ -454,4 +454,68 @@ public class AdminMenu implements Listener {
                     }
                     case 16 -> {
                         if (!e.isShiftClick()) {
-                            p.sendMessage(MM.deserialize("<red>Shift+Click para i-confirm ang reset.
+                                                        p.sendMessage(MM.deserialize("<red>Shift+Click para i-confirm ang reset."));
+                            return;
+                        }
+                        resetJob(p, t, d, job);
+                    }
+                    case 31 -> {
+                        openPlayer(p, h.target);
+                        return;
+                    }
+                    default -> {
+                        return;
+                    }
+                }
+                openJob(p, h.target, job); // ina-update agad ang GUI
+            }
+            case JOBS -> {
+                if (slot == 22) {
+                    openMain(p);
+                    return;
+                }
+                for (int i = 0; i < JOB_SLOTS.length && i < JobType.values().length; i++) {
+                    if (JOB_SLOTS[i] == slot) {
+                        JobType t = JobType.values()[i];
+                        boolean now = !plugin.getGuiConfig().isEnabled(t);
+                        if (plugin.getGuiConfig().setEnabled(t, now)) {
+                            audit(p, "gui-" + (now ? "enablejob" : "disablejob"), "-", t.key());
+                        } else {
+                            p.sendMessage(MM.deserialize("<red>Hindi na-save ang jobs.yml, tingnan ang console."));
+                        }
+                        openJobs(p);
+                        break;
+                    }
+                }
+            }
+            case QUESTS -> {
+                if (slot == 49) {
+                    openPlayer(p, h.target);
+                    return;
+                }
+                if (slot >= 0 && slot < 45 && slot < h.ids.size()) {
+                    Player t = online(p, h.target);
+                    if (t == null) return;
+                    QuestDef def = plugin.getQuestManager().getDef(h.ids.get(slot));
+                    if (def == null) return;
+                    if (plugin.getQuestManager().give(t, def)) {
+                        audit(p, "gui-givequest", t.getName(), def.id());
+                        p.sendMessage(plugin.getMessages().get("quest-given", "quest", def.id(), "player", t.getName()));
+                    } else {
+                        p.sendMessage(plugin.getMessages().get("quest-give-failed", "player", t.getName(), "quest", def.id()));
+                    }
+                }
+            }
+            case STATS -> {
+                if (slot == 22) openMain(p);
+            }
+        }
+    }
+
+    @EventHandler
+    public void onDrag(InventoryDragEvent e) {
+        if (e.getView().getTopInventory().getHolder() instanceof AHolder) {
+            e.setCancelled(true);
+        }
+    }
+}
