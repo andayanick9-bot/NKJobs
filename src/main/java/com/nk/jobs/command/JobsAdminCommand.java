@@ -5,6 +5,7 @@ import com.nk.jobs.Messages;
 import com.nk.jobs.NKJobs;
 import com.nk.jobs.data.JobData;
 import com.nk.jobs.data.PlayerData;
+import com.nk.jobs.quest.QuestDef;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -18,8 +19,9 @@ import java.util.Locale;
 
 public class JobsAdminCommand implements CommandExecutor, TabCompleter {
 
-        private static final List<String> SUBS = List.of(
+    private static final List<String> SUBS = List.of(
             "reload", "setlevel", "setxp", "addxp", "addmoney", "reset", "removejob", "givequest");
+
     private final NKJobs plugin;
 
     public JobsAdminCommand(NKJobs plugin) {
@@ -44,11 +46,13 @@ public class JobsAdminCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage(m.get("no-permission"));
             return true;
         }
-                 if (args.length == 0) {
-            if (sender instanceof Player p) plugin.getAdminMenu().openMain(p);
-            else usage(sender);
+        if (args.length == 0) {
+            if (sender instanceof Player p) {
+                plugin.getAdminMenu().openMain(p);
+            } else {
+                usage(sender);
+            }
             return true;
-                 }
         }
         String sub = args[0].toLowerCase();
         switch (sub) {
@@ -219,6 +223,7 @@ public class JobsAdminCommand implements CommandExecutor, TabCompleter {
         audit(sender, "removejob", target.getName(), job.key());
         sender.sendMessage(m.get("removejob-done", "player", target.getName(), "job", job.key()));
     }
+
     private void giveQuest(CommandSender sender, String[] args) {
         Messages m = plugin.getMessages();
         if (args.length < 3) {
@@ -230,7 +235,7 @@ public class JobsAdminCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage(m.get("player-not-found", "player", args[1]));
             return;
         }
-        com.nk.jobs.quest.QuestDef def = plugin.getQuestManager().getDef(args[2]);
+        QuestDef def = plugin.getQuestManager().getDef(args[2]);
         if (def == null) {
             sender.sendMessage(m.get("unknown-quest", "quest", args[2]));
             return;
@@ -242,6 +247,7 @@ public class JobsAdminCommand implements CommandExecutor, TabCompleter {
         audit(sender, "givequest", target.getName(), def.id());
         sender.sendMessage(m.get("quest-given", "quest", def.id(), "player", target.getName()));
     }
+
     @Override
     public List<String> onTabComplete(CommandSender sender, Command cmd, String alias, String[] args) {
         List<String> out = new ArrayList<>();
@@ -253,6 +259,10 @@ public class JobsAdminCommand implements CommandExecutor, TabCompleter {
         } else if (args.length == 2 && !args[0].equalsIgnoreCase("reload")) {
             for (Player p : plugin.getServer().getOnlinePlayers()) {
                 if (p.getName().toLowerCase().startsWith(args[1].toLowerCase())) out.add(p.getName());
+            }
+        } else if (args.length == 3 && args[0].equalsIgnoreCase("givequest")) {
+            for (QuestDef def : plugin.getQuestManager().allDefs()) {
+                if (def.id().toLowerCase().startsWith(args[2].toLowerCase())) out.add(def.id());
             }
         } else if (args.length == 3 && !args[0].equalsIgnoreCase("reload")) {
             for (JobType t : JobType.values()) {
